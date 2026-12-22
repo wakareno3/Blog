@@ -1,0 +1,60 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import PageHead from '@/components/PageHead.astro'
+import Layout from '@/layouts/Layout.astro'
+
+// Travel log entries: add a city here with date + note when Lin goes somewhere.
+const entries = [
+  { city: '北京', date: '现在', note: '目前所在地。', current: true },
+  { city: '承德', date: '', note: '' },
+  { city: '张家口', date: '', note: '' },
+  { city: '石家庄', date: '', note: '' },
+  { city: '太原', date: '', note: '' },
+  { city: '呼和浩特', date: '', note: '' },
+  { city: '鄂尔多斯', date: '', note: '' },
+  { city: '大连', date: '', note: '' },
+  { city: '青岛', date: '', note: '' },
+  { city: '泰安', date: '', note: '' },
+  { city: '襄阳', date: '', note: '' },
+  { city: '宣城', date: '', note: '' },
+  { city: '无锡', date: '', note: '' },
+  { city: '南昌', date: '', note: '' },
+  { city: '赣州', date: '', note: '' },
+  { city: '重庆', date: '', note: '' },
+]
+---
+
+<Layout>
+  <PageHead slot='head' title='旅行日志' />
+  <Breadcrumbs items={[{ label: '旅行日志', icon: 'lucide:map-pin' }]} />
+  <section class='flex flex-col gap-6'>
+    <div class='relative overflow-hidden rounded-3xl border'>
+      <img src='/images/china-sat.jpg' alt='中国卫星影像图' class='w-full object-cover' />
+      <div class='absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/60 to-transparent p-6 text-white'>
+        <h1 class='text-2xl font-bold'>旅行日志</h1>
+        <p class='text-sm text-white/80'>红点是现在的位置，青色点是去过的城市。一共 {entries.length} 个。</p>
+      </div>
+    </div>
+    <ol class='relative ml-3 border-l pl-6'>
+      {
+        entries.map((e) => (
+          <li class='relative pb-6'>
+            <span
+              class={`absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-background ${e.current ? 'bg-red-500' : 'bg-cyan-400'}`}
+            />
+            <div class='flex items-baseline gap-3'>
+              <h2 class='text-lg font-bold'>{e.city}</h2>
+              {e.date && <span class='text-sm text-muted-foreground'>{e.date}</span>}
+              {e.current && <span class='text-sm text-red-500'>现在在这里</span>}
+            </div>
+            {e.note ? (
+              <p class='mt-1 text-sm text-muted-foreground'>{e.note}</p>
+            ) : (
+              <p class='mt-1 text-sm text-muted-foreground/60'>日志待补充。</p>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Layout>

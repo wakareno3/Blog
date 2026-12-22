@@ -51,7 +51,7 @@ const latestPost = await getCollection('blog').then((posts) =>
 
     {/* Location */}
     <!-- <div class="group relative flex items-center justify-center overflow-hidden rounded-3xl border [grid-area:b] sm:aspect-square"> -->
-    <div class="relative flex overflow-hidden [grid-area:b]">
+    <div class="relative flex overflow-hidden [grid-area:h] min-h-[280px]">
         <Location client:load />
     </div>
 
@@ -103,7 +103,7 @@ const latestPost = await getCollection('blog').then((posts) =>
         <div class="p-4"><p class="font-bold">Links</p><p class="mt-2 text-sm text-muted-foreground"><a href="https://x.com/l_murasame">X / Twitter</a><br><a href="/rss.xml">RSS</a></p></div>
     </div>
 
-    <div class="relative flex aspect-square items-center justify-center p-6 [grid-area:h] xl:aspect-auto"><p class="text-xl font-bold">悟以往之不谏<br>知来者之可追</p></div>
+    <div class="relative flex aspect-square items-center justify-center p-6 [grid-area:b] xl:aspect-auto"><p class="text-xl font-bold">悟以往之不谏<br>知来者之可追</p></div>
 
     {/* Card Stack Gallery */}
     <div class="relative flex aspect-square items-center justify-center overflow-hidden [grid-area:c] sm:aspect-[2.1/1] xl:aspect-auto">
