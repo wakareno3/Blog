@@ -98,7 +98,7 @@ const Location = () => {
     }
     let raf = 0
     const start = performance.now()
-    const baseRot = -116.4074 * (Math.PI / 180)
+    const baseRot = 116.4074 * (Math.PI / 180)
     const render = (now: number) => {
       const size = canvas.clientWidth * 2
       if (size && canvas.width !== size) {
@@ -121,11 +121,11 @@ const Location = () => {
 
   return (
     <div className='relative flex h-full w-full flex-col justify-between gap-6 overflow-hidden rounded-3xl p-4 lg:p-6'>
-      <div className='flex items-center gap-2'>
+      <div className='relative z-10 flex items-center gap-2'>
         <MapPinIcon className='size-[18px]' />
         <h2 className='text-sm font-light'>China, Beijing</h2>
       </div>
-      <div className='absolute inset-x-0 bottom-[-42%] mx-auto aspect-square w-[72%]'>
+      <div className='absolute inset-x-0 bottom-[-68%] mx-auto aspect-square w-[58%]'>
         <canvas
           ref={canvasRef}
           className='h-full w-full cursor-grab touch-none active:cursor-grabbing'
