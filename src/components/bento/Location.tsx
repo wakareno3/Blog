@@ -35,7 +35,7 @@ void main() {
     vec3 sun = normalize(vec3(0.6, 0.45, 0.8));
     float diff = clamp(dot(n, sun), 0.0, 1.0);
     float fres = pow(1.0 - n.z, 2.5);
-    col = tex * (0.72 + 0.55 * diff) + vec3(0.3, 0.55, 1.0) * fres * 0.55;
+    col = tex * (0.9 + 0.45 * diff) + vec3(0.3, 0.55, 1.0) * fres * 0.55;
     float blat = radians(39.9042);
     float blon = radians(116.4074);
     vec3 b = vec3(cos(blat) * sin(blon), sin(blat), cos(blat) * cos(blon));
@@ -125,7 +125,7 @@ const Location = () => {
         <MapPinIcon className='size-[18px]' />
         <h2 className='text-sm font-light'>China, Beijing</h2>
       </div>
-      <div className='absolute inset-x-0 bottom-[-68%] mx-auto aspect-square w-[58%]'>
+      <div className='absolute inset-x-0 bottom-[-40%] mx-auto aspect-square w-[66%]'>
         <canvas
           ref={canvasRef}
           className='h-full w-full cursor-grab touch-none active:cursor-grabbing'
